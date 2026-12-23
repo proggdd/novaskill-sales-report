@@ -42,6 +42,7 @@
     html {
       scroll-behavior: smooth;
       -webkit-text-size-adjust: 100%;
+      overflow-x: hidden;
     }
 
     body {
@@ -446,6 +447,7 @@
     /* Segmented Controls */
     .segmented {
       display: inline-flex;
+      flex-wrap: wrap;
       background: var(--surface-soft);
       border: 1px solid var(--border);
       border-radius: 10px;
@@ -493,6 +495,8 @@
       border-radius: var(--radius);
       padding: 18px;
       box-shadow: var(--shadow-sm);
+      min-width: 0;
+      max-width: 100%;
     }
 
     @media (min-width: 640px) {
@@ -556,7 +560,7 @@
 
     .two-col {
       display: grid;
-      grid-template-columns: 1fr;
+      grid-template-columns: minmax(0, 1fr);
       gap: 14px;
     }
 
@@ -569,7 +573,7 @@
 
     .two-col-even {
       display: grid;
-      grid-template-columns: 1fr;
+      grid-template-columns: minmax(0, 1fr);
       gap: 14px;
     }
 
@@ -1054,20 +1058,29 @@
     table {
       width: 100%;
       border-collapse: collapse;
-      font-size: 13.5px;
+      font-size: 13px;
     }
 
     th, td {
-      padding: 10px 10px;
+      padding: 9px 7px;
       border-bottom: 1px solid var(--border);
       text-align: left;
       vertical-align: top;
     }
 
+    @media (min-width: 520px) {
+      table {
+        font-size: 13.5px;
+      }
+      th, td {
+        padding: 10px 10px;
+      }
+    }
+
     th {
-      font-size: 11.5px;
+      font-size: 11px;
       font-weight: 700;
-      letter-spacing: 0.04em;
+      letter-spacing: 0.03em;
       text-transform: uppercase;
       color: var(--muted);
       background: var(--surface-soft);
@@ -1609,8 +1622,8 @@
                 <thead>
                   <tr>
                     <th>Показатель</th>
-                    <th class="num">База (48 ч/д)</th>
-                    <th class="num">Сценарий (<span id="tbl-n">8</span>/см.)</th>
+                    <th class="num">База<br><span style="font-weight:500;text-transform:none;">48 ч/д</span></th>
+                    <th class="num">Сценарий<br><span style="font-weight:500;text-transform:none;"><span id="tbl-n">8</span>/см.</span></th>
                   </tr>
                 </thead>
                 <tbody>
@@ -1851,8 +1864,8 @@
             out += `<text x="${cx}" y="${yWarm - 8}" text-anchor="middle" font-size="12.5" font-weight="700" fill="${isActive ? '#0F5C4D' : '#48505A'}">${item.total}</text>`;
           }
 
-          out += `<text x="${cx}" y="${chartBottom + 18}" text-anchor="middle" font-size="12" font-weight="${isActive ? '700' : '500'}" fill="${isActive ? '#16191D' : '#656E79'}">${item.label}</text>`;
-          out += `<text x="${cx}" y="${chartBottom + 34}" text-anchor="middle" font-size="10.5" fill="#656E79">${item.isLaunch ? 'пик до 690' : item.warm + ' + ' + item.hot + ' гор.'}</text>`;
+          out += `<text x="${cx}" y="${chartBottom + 18}" text-anchor="middle" font-size="13" font-weight="${isActive ? '700' : '600'}" fill="${isActive ? '#16191D' : '#656E79'}">${item.label}</text>`;
+          out += `<text x="${cx}" y="${chartBottom + 36}" text-anchor="middle" font-size="11.5" fill="#656E79">${item.isLaunch ? 'пик до 690' : item.warm + ' + ' + item.hot + ' гор.'}</text>`;
         });
 
         svg.innerHTML = out;
